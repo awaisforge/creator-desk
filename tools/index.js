@@ -1,4 +1,5 @@
 import title from './title.js';
+import titleCompare from './title-compare.js';
 import description from './description.js';
 import tags from './tags.js';
 import hashtags from './hashtags.js';
@@ -31,6 +32,7 @@ import timezone from './timezone.js';
 /** Every tool, in menu order. */
 export const tools = [
   title,
+  titleCompare,
   description,
   tags,
   hashtags,
