@@ -12,6 +12,7 @@ import vttSrt from './vtt-srt.js';
 import srtText from './srt-text.js';
 import srtMake from './srt-make.js';
 import linkTime from './link-time.js';
+import embed from './embed.js';
 
 /** Every tool, in menu order. */
 export const tools = [
@@ -29,4 +30,5 @@ export const tools = [
   srtText,
   srtMake,
   linkTime,
+  embed,
 ];
