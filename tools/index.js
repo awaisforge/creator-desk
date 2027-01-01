@@ -21,6 +21,7 @@ import fileSize from './file-size.js';
 import aspect from './aspect.js';
 import speed from './speed.js';
 import earnings from './earnings.js';
+import reach from './reach.js';
 
 /** Every tool, in menu order. */
 export const tools = [
@@ -47,4 +48,5 @@ export const tools = [
   aspect,
   speed,
   earnings,
+  reach,
 ];
