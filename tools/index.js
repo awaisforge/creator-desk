@@ -13,6 +13,7 @@ import srtText from './srt-text.js';
 import srtMake from './srt-make.js';
 import linkTime from './link-time.js';
 import embed from './embed.js';
+import thumbnailLinks from './thumbnail-links.js';
 
 /** Every tool, in menu order. */
 export const tools = [
@@ -31,4 +32,5 @@ export const tools = [
   srtMake,
   linkTime,
   embed,
+  thumbnailLinks,
 ];
