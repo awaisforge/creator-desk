@@ -8,6 +8,7 @@ import scriptTime from './script-time.js';
 import srtCheck from './srt-check.js';
 import srtShift from './srt-shift.js';
 import srtVtt from './srt-vtt.js';
+import vttSrt from './vtt-srt.js';
 
 /** Every tool, in menu order. */
 export const tools = [
@@ -21,4 +22,5 @@ export const tools = [
   srtCheck,
   srtShift,
   srtVtt,
+  vttSrt,
 ];
