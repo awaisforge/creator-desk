@@ -3,6 +3,7 @@ import description from './description.js';
 import tags from './tags.js';
 import hashtags from './hashtags.js';
 import chaptersCheck from './chapters-check.js';
+import chaptersMake from './chapters-make.js';
 
 /** Every tool, in menu order. */
 export const tools = [
@@ -11,4 +12,5 @@ export const tools = [
   tags,
   hashtags,
   chaptersCheck,
+  chaptersMake,
 ];
