@@ -23,6 +23,7 @@ import speed from './speed.js';
 import earnings from './earnings.js';
 import reach from './reach.js';
 import engagement from './engagement.js';
+import partnerProgram from './partner-program.js';
 
 /** Every tool, in menu order. */
 export const tools = [
@@ -51,4 +52,5 @@ export const tools = [
   earnings,
   reach,
   engagement,
+  partnerProgram,
 ];
