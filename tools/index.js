@@ -24,6 +24,7 @@ import earnings from './earnings.js';
 import reach from './reach.js';
 import engagement from './engagement.js';
 import partnerProgram from './partner-program.js';
+import abTest from './ab-test.js';
 
 /** Every tool, in menu order. */
 export const tools = [
@@ -53,4 +54,5 @@ export const tools = [
   reach,
   engagement,
   partnerProgram,
+  abTest,
 ];
