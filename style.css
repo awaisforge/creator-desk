@@ -60,6 +60,8 @@ input, textarea, select {
   font: inherit;
 }
 textarea { resize: vertical; }
+.open { margin: 0.35rem 0 0; color: var(--soft); font-size: 0.9rem; font-weight: 400; }
+.open input { width: auto; margin-inline-start: 0.5rem; padding: 0; border: 0; font-size: inherit; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
 
 #result { display: grid; gap: 1rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }

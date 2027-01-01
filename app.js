@@ -33,11 +33,31 @@ function control(field) {
   return node;
 }
 
+/** Lets people drop a file on a text box, or pick one. */
+function fileLoader(field, box) {
+  const load = async (file) => {
+    if (!file) return;
+    box.value = await file.text();
+    change(field, box.value);
+  };
+  box.ondragover = (event) => event.preventDefault();
+  box.ondrop = (event) => {
+    if (!event.dataTransfer.files.length) return;
+    event.preventDefault();
+    load(event.dataTransfer.files[0]);
+  };
+  const input = el('input', { type: 'file', accept: '.txt,.srt,.vtt,.md,.csv,text/*', onchange: () => load(input.files[0]) });
+  return el('label', { className: 'open' }, 'Open a file, or drop one on the box', input);
+}
+
 function showFields() {
   $('fields').replaceChildren(
-    ...current.fields.map((field) =>
-      el('div', { className: 'field' }, el('label', { htmlFor: `field-${field.id}`, textContent: field.label }), control(field)),
-    ),
+    ...current.fields.map((field) => {
+      const box = control(field);
+      const label = el('label', { htmlFor: box.id, textContent: field.label });
+      const extra = field.type === 'textarea' ? [fileLoader(field, box)] : [];
+      return el('div', { className: 'field' }, label, box, ...extra);
+    }),
   );
 }
 
