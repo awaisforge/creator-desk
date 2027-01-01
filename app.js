@@ -55,6 +55,18 @@ function copyButton(text) {
   return button;
 }
 
+function saveButton(text, name) {
+  return el('button', {
+    type: 'button',
+    textContent: `Save ${name}`,
+    onclick: () => {
+      const url = URL.createObjectURL(new Blob([text], { type: 'text/plain' }));
+      el('a', { href: url, download: name }).click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    },
+  });
+}
+
 function runTool() {
   try {
     return current.run(values[current.id]);
@@ -64,7 +76,7 @@ function runTool() {
 }
 
 function showResult() {
-  const { rows = [], checks = [], output } = runTool();
+  const { rows = [], checks = [], output, file } = runTool();
   const parts = [];
   if (rows.length) {
     parts.push(el('dl', {}, ...rows.map(([name, value]) => el('div', {}, el('dt', {}, name), el('dd', {}, value)))));
@@ -72,7 +84,10 @@ function showResult() {
   if (checks.length) {
     parts.push(el('ul', { className: 'checks' }, ...checks.map(({ level, text }) => el('li', { className: level }, text))));
   }
-  if (output) parts.push(el('pre', {}, output), el('div', { className: 'actions' }, copyButton(output)));
+  if (output) {
+    const buttons = file ? [copyButton(output), saveButton(output, file)] : [copyButton(output)];
+    parts.push(el('pre', {}, output), el('div', { className: 'actions' }, ...buttons));
+  }
   $('result').replaceChildren(...parts);
 }
 
