@@ -6,6 +6,7 @@ import chaptersCheck from './chapters-check.js';
 import chaptersMake from './chapters-make.js';
 import scriptTime from './script-time.js';
 import srtCheck from './srt-check.js';
+import srtShift from './srt-shift.js';
 
 /** Every tool, in menu order. */
 export const tools = [
@@ -17,4 +18,5 @@ export const tools = [
   chaptersMake,
   scriptTime,
   srtCheck,
+  srtShift,
 ];
