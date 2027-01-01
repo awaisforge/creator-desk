@@ -10,6 +10,7 @@ import srtShift from './srt-shift.js';
 import srtVtt from './srt-vtt.js';
 import vttSrt from './vtt-srt.js';
 import srtText from './srt-text.js';
+import srtMake from './srt-make.js';
 
 /** Every tool, in menu order. */
 export const tools = [
@@ -25,4 +26,5 @@ export const tools = [
   srtVtt,
   vttSrt,
   srtText,
+  srtMake,
 ];
