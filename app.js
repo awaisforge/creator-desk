@@ -41,6 +41,20 @@ function showFields() {
   );
 }
 
+function copyButton(text) {
+  const button = el('button', { type: 'button', textContent: 'Copy' });
+  button.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(text);
+      button.textContent = 'Copied';
+    } catch {
+      button.textContent = 'Copying is blocked. Select the text instead.';
+    }
+    setTimeout(() => (button.textContent = 'Copy'), 2000);
+  };
+  return button;
+}
+
 function runTool() {
   try {
     return current.run(values[current.id]);
@@ -58,7 +72,7 @@ function showResult() {
   if (checks.length) {
     parts.push(el('ul', { className: 'checks' }, ...checks.map(({ level, text }) => el('li', { className: level }, text))));
   }
-  if (output) parts.push(el('pre', {}, output));
+  if (output) parts.push(el('pre', {}, output), el('div', { className: 'actions' }, copyButton(output)));
   $('result').replaceChildren(...parts);
 }
 
