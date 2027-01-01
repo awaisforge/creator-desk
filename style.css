@@ -12,6 +12,22 @@
   --error: #b3261e;
 }
 
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page: #101614;
+    --card: #18211e;
+    --text: #e6eeeb;
+    --soft: #a3b3ad;
+    --line: #2c3935;
+    --accent: #6fd3b8;
+    --accent-soft: #1d3b33;
+    --ok: #7bd69c;
+    --warning: #f0b45c;
+    --error: #ff9a90;
+  }
+}
+
 * { box-sizing: border-box; }
 
 body {
