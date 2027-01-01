@@ -22,6 +22,7 @@ import aspect from './aspect.js';
 import speed from './speed.js';
 import earnings from './earnings.js';
 import reach from './reach.js';
+import engagement from './engagement.js';
 
 /** Every tool, in menu order. */
 export const tools = [
@@ -49,4 +50,5 @@ export const tools = [
   speed,
   earnings,
   reach,
+  engagement,
 ];
