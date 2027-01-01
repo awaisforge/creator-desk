@@ -15,6 +15,7 @@ import linkTime from './link-time.js';
 import embed from './embed.js';
 import thumbnailLinks from './thumbnail-links.js';
 import thumbnail from './thumbnail.js';
+import shorts from './shorts.js';
 
 /** Every tool, in menu order. */
 export const tools = [
@@ -35,4 +36,5 @@ export const tools = [
   embed,
   thumbnailLinks,
   thumbnail,
+  shorts,
 ];
