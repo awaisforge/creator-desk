@@ -17,6 +17,7 @@ import thumbnailLinks from './thumbnail-links.js';
 import thumbnail from './thumbnail.js';
 import shorts from './shorts.js';
 import endScreen from './end-screen.js';
+import fileSize from './file-size.js';
 
 /** Every tool, in menu order. */
 export const tools = [
@@ -39,4 +40,5 @@ export const tools = [
   thumbnail,
   shorts,
   endScreen,
+  fileSize,
 ];
