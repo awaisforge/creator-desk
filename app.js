@@ -96,13 +96,17 @@ function runTool() {
 }
 
 function showResult() {
-  const { rows = [], checks = [], output, file } = runTool();
+  const { rows = [], checks = [], links = [], output, file } = runTool();
   const parts = [];
   if (rows.length) {
     parts.push(el('dl', {}, ...rows.map(([name, value]) => el('div', {}, el('dt', {}, name), el('dd', {}, value)))));
   }
   if (checks.length) {
     parts.push(el('ul', { className: 'checks' }, ...checks.map(({ level, text }) => el('li', { className: level }, text))));
+  }
+  if (links.length) {
+    const items = links.map(({ text, href }) => el('li', {}, el('a', { href, target: '_blank', rel: 'noopener' }, text)));
+    parts.push(el('ul', {}, ...items));
   }
   if (output) {
     const buttons = file ? [copyButton(output), saveButton(output, file)] : [copyButton(output)];

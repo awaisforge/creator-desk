@@ -70,6 +70,9 @@ dl div { display: grid; grid-template-columns: minmax(8rem, 16rem) 1fr; gap: 1re
 dt { color: var(--soft); }
 dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 
+#result a { color: var(--accent); }
+#result ul { margin: 0; }
+
 .checks { display: grid; gap: 0.4rem; margin: 0; padding: 0; list-style: none; }
 .checks li::before { display: inline-block; width: 1.5rem; font-weight: 700; }
 .ok { color: var(--ok); }
