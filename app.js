@@ -195,5 +195,8 @@ $('search').oninput = showMenu;
 $('fields').onsubmit = (event) => event.preventDefault();
 
 const openFromAddress = () => open(tools.find((tool) => `#${tool.id}` === location.hash) ?? tools[0]);
-window.onhashchange = openFromAddress;
+window.onhashchange = () => {
+  openFromAddress();
+  $('name').focus();
+};
 openFromAddress();
