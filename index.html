@@ -14,11 +14,15 @@
     <p>Small tools for people who make YouTube videos. Everything stays in your browser.</p>
   </header>
   <div class="layout">
-    <nav id="menu" aria-label="Tools"></nav>
+    <nav aria-label="Tools">
+      <input id="search" type="search" placeholder="Search tools" aria-label="Search tools">
+      <div id="menu"></div>
+    </nav>
     <main>
       <h2 id="name"></h2>
       <p id="intro"></p>
       <form id="fields"></form>
+      <button id="reset" type="button">Back to the example</button>
       <section id="result" aria-label="Result"></section>
     </main>
   </div>

@@ -10,11 +10,32 @@ function el(tag, props = {}, ...children) {
 
 const defaults = (tool) => Object.fromEntries(tool.fields.map((field) => [field.id, field.value ?? '']));
 
-const values = Object.fromEntries(tools.map((tool) => [tool.id, defaults(tool)]));
+const STORE = 'creator-desk';
+
+/** Private windows can block storage. The tools then work without it. */
+function readStore() {
+  try {
+    return JSON.parse(localStorage.getItem(STORE)) ?? {};
+  } catch {
+    return {};
+  }
+}
+
+function writeStore() {
+  try {
+    localStorage.setItem(STORE, JSON.stringify(values));
+  } catch {
+    // Storage is full or blocked.
+  }
+}
+
+const saved = readStore();
+const values = Object.fromEntries(tools.map((tool) => [tool.id, { ...defaults(tool), ...saved[tool.id] }]));
 let current = tools[0];
 
 function change(field, value) {
   values[current.id][field.id] = value;
+  writeStore();
   showResult();
 }
 
@@ -141,12 +162,15 @@ function showResult() {
 }
 
 function showMenu() {
+  const query = $('search').value.trim().toLowerCase();
+  const found = tools.filter((tool) => `${tool.name} ${tool.group} ${tool.intro}`.toLowerCase().includes(query));
   const groups = new Map();
-  for (const tool of tools) {
+  for (const tool of found) {
     const link = el('a', { href: `#${tool.id}`, textContent: tool.name });
     if (tool === current) link.setAttribute('aria-current', 'page');
     groups.set(tool.group, [...(groups.get(tool.group) ?? []), link]);
   }
+  if (!found.length) return $('menu').replaceChildren(el('p', {}, 'No tool matches.'));
   $('menu').replaceChildren(...[...groups].flatMap(([name, links]) => [el('h3', {}, name), ...links]));
 }
 
@@ -160,6 +184,13 @@ function open(tool) {
   showResult();
 }
 
+$('reset').onclick = () => {
+  values[current.id] = defaults(current);
+  writeStore();
+  showFields();
+  showResult();
+};
+$('search').oninput = showMenu;
 $('fields').onsubmit = (event) => event.preventDefault();
 
 const openFromAddress = () => open(tools.find((tool) => `#${tool.id}` === location.hash) ?? tools[0]);
