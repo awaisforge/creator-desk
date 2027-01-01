@@ -31,6 +31,9 @@ header p, #intro { margin: 0.25rem 0 0; color: var(--soft); }
 
 .layout { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 1.5rem; align-items: start; }
 
+nav h3 { margin: 1rem 0 0.25rem; padding-inline: 0.75rem; color: var(--soft); font-size: 0.85rem; }
+nav h3:first-child { margin-top: 0; }
+
 nav button {
   display: block;
   width: 100%;

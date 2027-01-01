@@ -141,13 +141,13 @@ function showResult() {
 }
 
 function showMenu() {
-  $('menu').replaceChildren(
-    ...tools.map((tool) => {
-      const button = el('button', { type: 'button', textContent: tool.name, onclick: () => open(tool) });
-      if (tool === current) button.setAttribute('aria-current', 'page');
-      return button;
-    }),
-  );
+  const groups = new Map();
+  for (const tool of tools) {
+    const button = el('button', { type: 'button', textContent: tool.name, onclick: () => open(tool) });
+    if (tool === current) button.setAttribute('aria-current', 'page');
+    groups.set(tool.group, [...(groups.get(tool.group) ?? []), button]);
+  }
+  $('menu').replaceChildren(...[...groups].flatMap(([name, buttons]) => [el('h3', {}, name), ...buttons]));
 }
 
 function open(tool) {
