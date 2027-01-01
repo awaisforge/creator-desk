@@ -18,8 +18,33 @@ function change(field, value) {
   showResult();
 }
 
+function imageControl(field, id) {
+  const input = el('input', { id, type: 'file', accept: 'image/png,image/jpeg,image/webp' });
+  const preview = el('div', { className: 'preview' });
+  input.onchange = async () => {
+    const [file] = input.files;
+    preview.replaceChildren();
+    if (!file) return change(field, '');
+    const url = URL.createObjectURL(file);
+    try {
+      const sizes = [360, 168].map((width) => el('img', { src: url, width, alt: `Thumbnail at ${width} pixels wide` }));
+      await sizes[0].decode();
+      preview.replaceChildren(...sizes);
+      change(field, { name: file.name, size: file.size, width: sizes[0].naturalWidth, height: sizes[0].naturalHeight });
+    } catch {
+      URL.revokeObjectURL(url);
+      preview.textContent = 'This file is not an image that the browser can open.';
+      change(field, '');
+    }
+  };
+  const box = el('div', {}, input, preview);
+  values[current.id][field.id] = '';
+  return box;
+}
+
 function control(field) {
   const id = `field-${field.id}`;
+  if (field.type === 'image') return imageControl(field, id);
   if (field.type === 'select') {
     const options = field.options.map((option) => el('option', { value: option, textContent: option }));
     const node = el('select', { id, onchange: () => change(field, node.value) }, ...options);
@@ -54,7 +79,7 @@ function showFields() {
   $('fields').replaceChildren(
     ...current.fields.map((field) => {
       const box = control(field);
-      const label = el('label', { htmlFor: box.id, textContent: field.label });
+      const label = el('label', { htmlFor: `field-${field.id}`, textContent: field.label });
       const extra = field.type === 'textarea' ? [fileLoader(field, box)] : [];
       return el('div', { className: 'field' }, label, box, ...extra);
     }),
