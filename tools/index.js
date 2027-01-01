@@ -26,6 +26,7 @@ import engagement from './engagement.js';
 import partnerProgram from './partner-program.js';
 import abTest from './ab-test.js';
 import schedule from './schedule.js';
+import timezone from './timezone.js';
 
 /** Every tool, in menu order. */
 export const tools = [
@@ -57,4 +58,5 @@ export const tools = [
   partnerProgram,
   abTest,
   schedule,
+  timezone,
 ];
