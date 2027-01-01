@@ -1,0 +1,13 @@
+{
+  "name": "creator-desk",
+  "version": "1.0.0",
+  "description": "Small browser tools for people who make YouTube videos",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test",
+    "start": "python -m http.server 8000"
+  }
+}
