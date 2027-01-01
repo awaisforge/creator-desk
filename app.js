@@ -143,21 +143,25 @@ function showResult() {
 function showMenu() {
   const groups = new Map();
   for (const tool of tools) {
-    const button = el('button', { type: 'button', textContent: tool.name, onclick: () => open(tool) });
-    if (tool === current) button.setAttribute('aria-current', 'page');
-    groups.set(tool.group, [...(groups.get(tool.group) ?? []), button]);
+    const link = el('a', { href: `#${tool.id}`, textContent: tool.name });
+    if (tool === current) link.setAttribute('aria-current', 'page');
+    groups.set(tool.group, [...(groups.get(tool.group) ?? []), link]);
   }
-  $('menu').replaceChildren(...[...groups].flatMap(([name, buttons]) => [el('h3', {}, name), ...buttons]));
+  $('menu').replaceChildren(...[...groups].flatMap(([name, links]) => [el('h3', {}, name), ...links]));
 }
 
 function open(tool) {
   current = tool;
   $('name').textContent = tool.name;
   $('intro').textContent = tool.intro;
+  document.title = `${tool.name} – Creator Desk`;
   showMenu();
   showFields();
   showResult();
 }
 
 $('fields').onsubmit = (event) => event.preventDefault();
-open(current);
+
+const openFromAddress = () => open(tools.find((tool) => `#${tool.id}` === location.hash) ?? tools[0]);
+window.onhashchange = openFromAddress;
+openFromAddress();
