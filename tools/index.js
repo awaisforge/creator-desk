@@ -16,6 +16,7 @@ import embed from './embed.js';
 import thumbnailLinks from './thumbnail-links.js';
 import thumbnail from './thumbnail.js';
 import shorts from './shorts.js';
+import endScreen from './end-screen.js';
 
 /** Every tool, in menu order. */
 export const tools = [
@@ -37,4 +38,5 @@ export const tools = [
   thumbnailLinks,
   thumbnail,
   shorts,
+  endScreen,
 ];
