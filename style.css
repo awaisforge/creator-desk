@@ -66,6 +66,7 @@ textarea { resize: vertical; }
 dl { display: grid; gap: 0.35rem; margin: 0; }
 dl div { display: grid; grid-template-columns: minmax(8rem, 16rem) 1fr; gap: 1rem; }
 dt { color: var(--soft); }
+dd, pre, textarea { text-align: start; }
 dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 
 #result a { color: var(--accent); }

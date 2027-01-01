@@ -74,6 +74,7 @@ function control(field) {
   }
   const node = field.type === 'textarea' ? el('textarea', { id, rows: field.rows ?? 8 }) : el('input', { id, type: field.type ?? 'text' });
   if (field.type === 'number') node.step = 'any';
+  node.dir = 'auto';
   node.value = values[current.id][field.id];
   node.oninput = () => change(field, node.value);
   return node;
@@ -145,7 +146,7 @@ function showResult() {
   const { rows = [], checks = [], links = [], output, file } = runTool();
   const parts = [];
   if (rows.length) {
-    parts.push(el('dl', {}, ...rows.map(([name, value]) => el('div', {}, el('dt', {}, name), el('dd', {}, value)))));
+    parts.push(el('dl', {}, ...rows.map(([name, value]) => el('div', {}, el('dt', {}, name), el('dd', { dir: 'auto' }, value)))));
   }
   if (checks.length) {
     parts.push(el('ul', { className: 'checks' }, ...checks.map(({ level, text }) => el('li', { className: level }, text))));
@@ -156,7 +157,7 @@ function showResult() {
   }
   if (output) {
     const buttons = file ? [copyButton(output), saveButton(output, file)] : [copyButton(output)];
-    parts.push(el('pre', {}, output), el('div', { className: 'actions' }, ...buttons));
+    parts.push(el('pre', { dir: 'auto' }, output), el('div', { className: 'actions' }, ...buttons));
   }
   $('result').replaceChildren(...parts);
 }
