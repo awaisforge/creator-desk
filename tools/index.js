@@ -19,6 +19,7 @@ import shorts from './shorts.js';
 import endScreen from './end-screen.js';
 import fileSize from './file-size.js';
 import aspect from './aspect.js';
+import speed from './speed.js';
 
 /** Every tool, in menu order. */
 export const tools = [
@@ -43,4 +44,5 @@ export const tools = [
   endScreen,
   fileSize,
   aspect,
+  speed,
 ];
